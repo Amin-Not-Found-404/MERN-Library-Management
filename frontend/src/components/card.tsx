@@ -8,7 +8,11 @@ const CardComponent = () => {
         <Card className="shadow card-component border-0">
           <Card.Header className="card-component-header border-0">
             <div className="cover">
-              <img src="./images/بیگانه.jpg" alt="" className="img-fluid" />
+              <img
+                src="./images/بیگانه.jpg"
+                alt="Cover"
+                className="img-fluid"
+              />
             </div>
           </Card.Header>
           <Card.Body className="card-component-body border-0 d-flex justify-content-around flex-wrap">
