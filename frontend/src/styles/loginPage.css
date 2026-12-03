@@ -1,0 +1,33 @@
+.login-page {
+  width: 100%;
+  height: 100vh;
+}
+.login-page .wrapper {
+  width: 350px;
+  height: 400px;
+  background-color: var(--color-three);
+  border-radius: 5px;
+}
+.login-page .wrapper .title {
+  font-size: 2.2em;
+  font-weight: bold;
+  color: var(--color-one);
+  text-align: center;
+  margin: 15px 0px;
+}
+.login-page .wrapper .custom-input-group {
+  margin: 20px 0px;
+}
+.login-page .wrapper .submit-btn {
+  margin: 0px 20px;
+  margin-top: 110px;
+}
+.login-page .wrapper .login-page-link {
+  text-align: center;
+  margin-top: 15px;
+}
+.login-page .wrapper .login-page-link .link {
+  text-decoration: none;
+  font-size: 0.9em;
+  font-weight: bold;
+}

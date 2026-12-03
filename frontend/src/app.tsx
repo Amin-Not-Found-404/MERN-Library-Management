@@ -1,13 +1,24 @@
 import "./styles/main.css";
 import "bootstrap/dist/css/bootstrap.rtl.min.css";
-import Sidebar from "./components/sidebar";
 import HomePage from "./pages/homePage";
+import LoginPage from "./pages/loginPage";
+import SignUpPage from "./pages/signUpPage";
+import AddBookPage from "./pages/addBook";
+import MainPage from "./pages/mainPage";
+import { Routes, Route, Navigate } from "react-router";
 
 const App = () => {
   return (
     <>
-      <Sidebar />
-      <HomePage />
+      <Routes>
+        <Route element={<MainPage />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/add" element={<AddBookPage />} />
+          <Route path="/home" element={<Navigate to="/" />} />
+        </Route>
+        <Route path="login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+      </Routes>
     </>
   );
 };

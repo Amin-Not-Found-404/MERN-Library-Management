@@ -1,0 +1,16 @@
+.add-book {
+  width: 100%;
+  height: 100vh;
+}
+.add-book .wrapper {
+  width: 800px;
+  height: 500px;
+  background-color: var(--color-three);
+  border-radius: 25px;
+}
+.add-book .wrapper .title{
+  text-align: center;
+  font-size: 2em;
+  color:var(--color-one);
+  margin-top: 10px;
+}
