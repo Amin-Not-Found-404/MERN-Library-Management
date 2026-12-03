@@ -1,0 +1,24 @@
+@font-face {
+  font-family: vazir;
+  src: url(../../public/fonts/Vazir.ttf);
+}
+:root {
+  --color-one: #0097e6;
+  --color-two: #00a8ff;
+  --color-three: #f5f6fa;
+  --color-four: #dcdde1;
+  --color-five: #2f3640;
+  --transition: 0.2s;
+}
+* {
+  font-family: vazir;
+  direction: rtl;
+}
+body {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+  height: 100vh;
+  background: linear-gradient(90deg, var(--color-one), var(--color-three));
+  font-size: 16px;
+}

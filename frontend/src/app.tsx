@@ -1,7 +1,13 @@
+import "./styles/main.css";
+import "bootstrap/dist/css/bootstrap.rtl.min.css";
+import Sidebar from "./components/sidebar";
+import HomePage from "./pages/homePage";
+
 const App = () => {
   return (
     <>
-      <h1>Hello world</h1>
+      <Sidebar />
+      <HomePage />
     </>
   );
 };

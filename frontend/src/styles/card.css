@@ -1,0 +1,18 @@
+.card-component {
+  background-color: var(--color-three);
+  position: relative;
+}
+.card-component .card-component-body {
+  position: absolute;
+  background-color: var(--color-three);
+  bottom: 30px;
+}
+.card-component .card-component-body p {
+  font-size: 0.9em;
+}
+.card-component .card-component-footer {
+  position: absolute;
+  background-color: var(--color-three);
+  width: 100%;
+  bottom: 0px;
+}
