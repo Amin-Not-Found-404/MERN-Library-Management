@@ -8,9 +8,9 @@
   background-color: var(--color-three);
   border-radius: 25px;
 }
-.add-book .wrapper .title{
+.add-book .wrapper .title {
   text-align: center;
   font-size: 2em;
-  color:var(--color-one);
-  margin-top: 10px;
+  color: var(--color-one);
+  margin-top: 20px;
 }

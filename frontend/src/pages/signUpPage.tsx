@@ -2,6 +2,7 @@ import "../styles/loginPage.css";
 import "../styles/signUpPage.css";
 import Input from "../components/input";
 import SubmitBtn from "../components/submitBtn";
+import { Link } from "react-router";
 
 const SignUpPage = () => {
   return (
@@ -16,9 +17,9 @@ const SignUpPage = () => {
               <Input type="email" id="email" label="ایمیل" />
               <SubmitBtn label="ثبت" />
               <div className="login-page-link">
-                <a href="" className="link">
+                <Link to="/login" className="link">
                   ثبت نام کرده ام
-                </a>
+                </Link>
               </div>
             </form>
           </div>

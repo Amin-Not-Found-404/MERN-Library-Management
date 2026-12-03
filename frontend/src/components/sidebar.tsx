@@ -1,4 +1,5 @@
 import "../styles/sidebar.css";
+import { Link } from "react-router";
 
 const Sidebar = () => {
   return (
@@ -26,24 +27,24 @@ const Sidebar = () => {
           <div className="navigation">
             <ul className="nav-list d-flex flex-column align-items-center">
               <li className="nav-item shadow-sm">
-                <a href="" className="nav-link">
+                <Link to="/home" className="nav-link">
                   صفحه اصلی
-                </a>
+                </Link>
               </li>
               <li className="nav-item shadow-sm">
-                <a href="" className="nav-link">
+                <Link to="/profile" className="nav-link">
                   پروفایل من
-                </a>
+                </Link>
               </li>
               <li className="nav-item shadow-sm">
-                <a href="" className="nav-link">
+                <Link to="/add" className="nav-link">
                   ثبت کتاب جدید
-                </a>
+                </Link>
               </li>
               <li className="nav-item shadow-sm">
-                <a href="" className="nav-link">
+                <Link to="/login" className="nav-link">
                   ورود / ثبت نام
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
