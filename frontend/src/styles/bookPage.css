@@ -1,0 +1,36 @@
+.book-page {
+}
+.book-page .cover {
+}
+.book-page .cover img {
+  border-radius: 5px;
+  border-top-right-radius: 25px;
+  border-bottom-left-radius: 25px;
+}
+.book-page .info {
+  color: var(--color-five);
+}
+.book-page .info .header-title {
+  font-size: 2em;
+  font-weight: bold;
+  text-align: center;
+}
+.book-page .info .body-title {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+.book-page .info .text {
+  text-align: justify;
+}
+.book-page .footer-title {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--color-five);
+  text-align: center;
+}
+.book-page textarea {
+  min-height: 160px;
+}
+.book-page li {
+  height: 40px;
+}

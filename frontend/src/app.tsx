@@ -5,6 +5,7 @@ import LoginPage from "./pages/loginPage";
 import SignUpPage from "./pages/signUpPage";
 import AddBookPage from "./pages/addBook";
 import ProfilePage from "./pages/profilePage";
+import BookPage from "./pages/bookPage";
 import MainPage from "./pages/mainPage";
 import { Routes, Route, Navigate } from "react-router";
 
@@ -16,6 +17,7 @@ const App = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/add" element={<AddBookPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/book/:id" element={<BookPage />} />
           <Route path="/home" element={<Navigate to="/" />} />
         </Route>
         <Route path="login" element={<LoginPage />} />
