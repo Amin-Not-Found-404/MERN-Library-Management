@@ -14,3 +14,14 @@
   color: var(--color-one);
   margin-top: 20px;
 }
+
+/*! responsive */
+@media (max-width: 576px) {
+  .add-book .wrapper {
+    height: 700px;
+  }
+  .add-book .wrapper .title {
+    font-size: 1.5em;
+  }
+}
+/*! responsive */

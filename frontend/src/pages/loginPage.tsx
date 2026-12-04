@@ -7,7 +7,7 @@ const LoginPage = () => {
   return (
     <>
       <div className="login-page d-flex justify-content-center align-items-center">
-        <div className="wrapper">
+        <div className="wrapper shadow">
           <form>
             <p className="title">ورود</p>
             <Input type="text" id="username" label="نام کاربری" />

@@ -15,58 +15,49 @@ const ProfilePage = () => {
 
   return (
     <>
-      <div className="row m-0">
-        <div className="col-3"></div>
-        <div className="col-9">
-          <div className="profile">
-            <div className="header shadow rounded">
-              <div className="info">
-                <p className="info-group shadow-sm rounded ms-2 ps-2">
-                  <span className="title">نام کاربری: </span>
-                  <span className="data">Amin</span>
-                </p>
-                <p className="info-group shadow-sm rounded ms-2 ps-2">
-                  <span className="title">ایمیل: </span>
-                  <span className="data">Amin</span>
-                </p>
-              </div>
-              <div className="date">
-                <p>12/3/2026</p>
-              </div>
-              <div className="cover">
-                <img
-                  src="./images/person.png"
-                  alt="Profile"
-                  className="shadow"
-                />
-              </div>
-              <div className="change">
-                <button
-                  className="btn btn-primary btn-sm shadow-sm"
-                  onClick={handleShow}
-                >
-                  تغییر اطلاعات
-                </button>
+      <div className="profile">
+        <div className="header shadow rounded">
+          <div className="info">
+            <p className="info-group shadow-sm rounded ms-2 ps-2">
+              <span className="title">نام کاربری: </span>
+              <span className="data">Amin</span>
+            </p>
+            <p className="info-group shadow-sm rounded ms-2 ps-2">
+              <span className="title">ایمیل: </span>
+              <span className="data">Amin</span>
+            </p>
+          </div>
+          <div className="date">
+            <p>12/3/2026</p>
+          </div>
+          <div className="cover">
+            <img src="./images/person.png" alt="Profile" className="shadow" />
+          </div>
+          <div className="change">
+            <button
+              className="btn btn-primary btn-sm shadow-sm"
+              onClick={handleShow}
+            >
+              تغییر اطلاعات
+            </button>
+          </div>
+        </div>
+        <div className="body">
+          <div className="row m-0">
+            <div className="col-md-6">
+              <p className="title">دیدگاه هایی که ثبت کردی</p>
+              <div className="alert alert-success shadow-sm">
+                <ul>
+                  <li>هیچ دیدگاهی نداری</li>
+                </ul>
               </div>
             </div>
-            <div className="body">
-              <div className="row m-0">
-                <div className="col-6">
-                  <p className="title">دیدگاه هایی که ثبت کردی</p>
-                  <div className="alert alert-success shadow-sm">
-                    <ul>
-                      <li>هیچ دیدگاهی نداری</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="col-6">
-                  <p className="title">کتاب هایی که درخواست کردی</p>
-                  <div className="alert alert-success shadow-sm">
-                    <ul>
-                      <li>هیچ کتابی نداری</li>
-                    </ul>
-                  </div>
-                </div>
+            <div className="col-md-6">
+              <p className="title">کتاب هایی که درخواست کردی</p>
+              <div className="alert alert-success shadow-sm">
+                <ul>
+                  <li>هیچ کتابی نداری</li>
+                </ul>
               </div>
             </div>
           </div>

@@ -5,10 +5,11 @@
 .card-component .card-component-body {
   position: absolute;
   background-color: var(--color-three);
-  bottom: 30px;
+  bottom: 35px;
 }
 .card-component .card-component-body p {
   font-size: 0.9em;
+  margin: 2px;
 }
 .card-component .card-component-footer {
   position: absolute;

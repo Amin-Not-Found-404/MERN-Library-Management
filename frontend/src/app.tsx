@@ -3,7 +3,7 @@ import "bootstrap/dist/css/bootstrap.rtl.min.css";
 import HomePage from "./pages/homePage";
 import LoginPage from "./pages/loginPage";
 import SignUpPage from "./pages/signUpPage";
-import AddBookPage from "./pages/addBook";
+import AddBookPage from "./pages/addBookPage";
 import ProfilePage from "./pages/profilePage";
 import BookPage from "./pages/bookPage";
 import MainPage from "./pages/mainPage";

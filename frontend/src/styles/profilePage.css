@@ -66,3 +66,22 @@
   font-size: 1.1em;
   color: var(--color-five);
 }
+
+/*! responsive */
+@media (max-width: 992px) {
+  .profile .header .info .info-group {
+    width: 60%;
+  }
+  .profile .header .cover {
+    transform: translate(25%, 50%);
+  }
+  .profile .header .cover img {
+    width: 50px;
+    height: 50px;
+  }
+  .profile .header .change {
+    bottom: 30%;
+    left: 1%;
+  }
+}
+/*! responsive */

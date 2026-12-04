@@ -1,10 +1,18 @@
 import "../styles/sidebar.css";
 import { Link } from "react-router";
 
-const Sidebar = () => {
+interface SidebarProps {
+  toggle: boolean;
+  onChangeToggle: () => void;
+}
+
+const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
   return (
     <>
-      <div className="sidebar shadow">
+      <div className={`sidebar shadow ${toggle ? "active" : ""}`}>
+        <button id="close-btn" onClick={onChangeToggle}>
+          <i className="bi bi-x"></i>
+        </button>
         <div className="sidebar-header shadow-sm">
           <p className="title d-flex justify-content-center align-items-center pt-3">
             وقتی از تکنولوژی
