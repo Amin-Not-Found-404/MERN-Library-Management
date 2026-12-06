@@ -50,9 +50,19 @@ const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
                 </Link>
               </li>
               <li className="nav-item shadow-sm">
-                <Link to="/login" className="nav-link">
-                  ورود / ثبت نام
-                </Link>
+                {window.localStorage.getItem("token") ? (
+                  <Link
+                    to="/"
+                    className="nav-link"
+                    onClick={() => window.localStorage.removeItem("token")}
+                  >
+                    خروج
+                  </Link>
+                ) : (
+                  <Link to="/login" className="nav-link">
+                    ورود / ثبت نام
+                  </Link>
+                )}
               </li>
             </ul>
           </div>
