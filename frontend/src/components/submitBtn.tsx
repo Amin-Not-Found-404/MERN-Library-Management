@@ -9,6 +9,7 @@ const SubmitBtn = ({ label }: SubmitBtnProps) => {
     <>
       <div className="submit-btn text-center">
         <Button
+          type="submit"
           variant="contained"
           color="primary"
           style={{ fontFamily: "vazir", fontSize: "1.2em", width: "100%" }}
