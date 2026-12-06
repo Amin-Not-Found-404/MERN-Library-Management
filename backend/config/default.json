@@ -2,5 +2,6 @@
   "name": "Library-Management",
   "DB": {
     "address": "mongodb://localhost:27017/library-management"
-  }
+  },
+  "jwt_key": "a1b2c3d4e5"
 }
