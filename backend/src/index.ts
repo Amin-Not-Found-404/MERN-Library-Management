@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import winston from "winston";
 import Err from "./middlewares/error.js";
+import router from "./routes/index.js";
 
 const app = express();
 
@@ -13,6 +14,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 app.use(morgan("short"));
+
+app.use("/api", router);
 
 //! Database
 const DB = debug("DB");
