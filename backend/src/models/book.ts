@@ -9,6 +9,10 @@ const bookSchema = new mongoose.Schema({
   genre: { type: String, required: true },
   aboutBook: { type: String, required: true },
   aboutAuthor: { type: String, required: true },
+  cover: {
+    data: Buffer,
+    contentType: String,
+  },
 });
 
 const Book = mongoose.model("book", bookSchema);

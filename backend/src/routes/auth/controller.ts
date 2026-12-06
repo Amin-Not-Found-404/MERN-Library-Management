@@ -42,7 +42,6 @@ export default new (class extends Validation {
         .json({ data: null, response: "نام کاربری یا رمز عبور اشتباه است" });
 
     const token = jwt.sign({ user_id: user._id }, config.get("jwt_key"));
-    (req as any).user_id = user._id;
 
     res.json({ data: null, token, response: "خوش آمدید" });
   }

@@ -4,7 +4,7 @@ import Book from "../../models/book.js";
 
 export default new (class extends Validation {
   async getBooks(req: Request, res: Response) {
-    const books = await Book.find({});
+    const books = await Book.find({}).select("-cover.data");
     res.json({ data: books, response: "Ok" });
   }
   async getBook(req: Request, res: Response) {
@@ -12,6 +12,14 @@ export default new (class extends Validation {
     if (!book)
       return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
     res.json({ data: book, response: "Ok" });
+  }
+  async getBookCover(req: Request, res: Response) {
+    const book = await Book.findById(req.params.id);
+    if (!book || !book.cover?.contentType || !book.cover?.data)
+      return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
+
+    res.set("Content-Type", book.cover?.contentType);
+    res.send(book.cover.data);
   }
   async createBook(req: Request, res: Response) {
     const {
@@ -40,6 +48,7 @@ export default new (class extends Validation {
       genre,
       aboutBook,
       aboutAuthor,
+      cover: { data: req.file?.buffer, contentType: req.file?.mimetype },
     });
     const result = await newBook.save();
     res
