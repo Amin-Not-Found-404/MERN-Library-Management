@@ -24,7 +24,8 @@ const LoginPage = () => {
       const data = response.data;
       const token = data.token;
       window.localStorage.setItem("token", token);
-      navigate("/home");
+      // navigate("/home");
+      window.location.assign("/home");
       console.log(data.response);
       setUsername("");
       setPassword("");

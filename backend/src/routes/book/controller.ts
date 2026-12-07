@@ -8,7 +8,7 @@ export default new (class extends Validation {
     res.json({ data: books, response: "Ok" });
   }
   async getBook(req: Request, res: Response) {
-    const book = await Book.findById(req.params.id);
+    const book = await Book.findById(req.params.id).select("-cover.data");
     if (!book)
       return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
     res.json({ data: book, response: "Ok" });
@@ -60,5 +60,20 @@ export default new (class extends Validation {
     if (!book)
       return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
     res.json({ data: book, response: "کتاب با موفقیت حذف شد" });
+  }
+  async favorateBook(req: Request, res: Response) {
+    const book = await Book.findById(req.params.id);
+    if (!book)
+      return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
+
+    if (book.favorate === false) {
+      book.favorate = true;
+      await book.save();
+      res.json({ data: null, response: "کتاب نشان دار شد" });
+    } else {
+      book.favorate = false;
+      await book.save();
+      res.json({ data: null, response: "نشان کتاب حذف شد" });
+    }
   }
 })();

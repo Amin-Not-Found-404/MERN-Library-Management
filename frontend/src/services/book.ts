@@ -5,8 +5,23 @@ class Book extends Service {
     const response = this.http.get("/book");
     return response;
   }
+  getOne(id: string) {
+    const response = this.http.get(`/book/${id}`);
+    return response;
+  }
   create(data: FormData) {
     const response = this.http.post("/book/add", data);
+    return response;
+  }
+  cover(id: string) {
+    return `${this.base}/book/${id}/cover`;
+  }
+  favorate(id: string) {
+    const response = this.http.get(`/book/${id}/favorate`);
+    return response;
+  }
+  remove(id: string) {
+    const response = this.http.delete(`/book/${id}`);
     return response;
   }
 }

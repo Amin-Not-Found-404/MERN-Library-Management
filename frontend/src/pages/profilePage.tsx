@@ -1,9 +1,25 @@
 import "../styles/profilePage.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ChangeModal from "../components/changeModal";
+import authService from "../services/auth";
+import type { User } from "../models/user";
 
 const ProfilePage = () => {
   const [show, setShow] = useState<boolean>(false);
+  const [user, setUser] = useState<User>();
+
+  useEffect(() => {
+    execute();
+  }, []);
+
+  const execute = async () => {
+    try {
+      const response = await authService.me();
+      setUser(response.data.data);
+    } catch (e: any) {
+      console.log(e.response.data.response);
+    }
+  };
 
   const handleShow = (): void => {
     setShow(true);
@@ -20,11 +36,11 @@ const ProfilePage = () => {
           <div className="info">
             <p className="info-group shadow-sm rounded ms-2 ps-2">
               <span className="title">نام کاربری: </span>
-              <span className="data">Amin</span>
+              <span className="data">{user?.username}</span>
             </p>
             <p className="info-group shadow-sm rounded ms-2 ps-2">
               <span className="title">ایمیل: </span>
-              <span className="data">Amin</span>
+              <span className="data">{user?.email}</span>
             </p>
           </div>
           <div className="date">

@@ -1,6 +1,7 @@
 .card-component {
   background-color: var(--color-three);
   position: relative;
+  min-height: 400px;
 }
 .card-component .card-component-body {
   position: absolute;

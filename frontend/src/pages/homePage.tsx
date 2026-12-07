@@ -1,9 +1,10 @@
 import CardComponent from "../components/card";
 import { useState, useEffect } from "react";
 import bookService from "../services/book";
+import type { Book } from "../models/book";
 
 const HomePage = () => {
-  const [books, setBooks] = useState<[]>([]);
+  const [books, setBooks] = useState<Book[]>([]);
   useEffect(() => {
     execute();
   }, []);
@@ -11,19 +12,44 @@ const HomePage = () => {
     try {
       const response = await bookService.getAll();
       const data = response.data;
-      console.log(data);
+      setBooks(data.data);
     } catch (e: any) {
       console.log(e.response.data.response);
     }
   };
 
+  const onRemoveBook = (id: string) => {
+    const updateBooks = books.filter((book) => book._id !== id);
+    setBooks(updateBooks);
+  };
+
+  const onFavorateBook = (id: string) => {
+    const updateBooks = books.map((book) => {
+      if (book._id === id) book.favorate = !book.favorate;
+      return book;
+    });
+    setBooks(updateBooks);
+  };
+
   return (
     <>
       <div className="row my-3">
-        <CardComponent />
-        <CardComponent />
-        <CardComponent />
-        <CardComponent />
+        {books.length === 0 ? (
+          ""
+        ) : (
+          <>
+            {books.map((book, index) => {
+              return (
+                <CardComponent
+                  key={index}
+                  data={book}
+                  onRemoveBook={onRemoveBook}
+                  onFavorateBook={onFavorateBook}
+                />
+              );
+            })}
+          </>
+        )}
       </div>
     </>
   );

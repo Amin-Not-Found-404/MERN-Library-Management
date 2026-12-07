@@ -1,9 +1,19 @@
 import "../styles/bookPage.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AskModal from "../components/askModal";
+import type { Book } from "../models/book";
+import bookService from "../services/book";
+import { useParams } from "react-router";
 
 const BookPage = () => {
   const [show, setShow] = useState<boolean>(false);
+  const [book, setBook] = useState<Book>();
+
+  const { id } = useParams();
+
+  useEffect(() => {
+    execute();
+  }, []);
 
   const handleShow = (): void => {
     setShow(true);
@@ -13,6 +23,15 @@ const BookPage = () => {
     setShow(false);
   };
 
+  const execute = async () => {
+    try {
+      const response = await bookService.getOne(id || "");
+      setBook(response.data.data);
+    } catch (e: any) {
+      console.log(e.rseponse.data.response);
+    }
+  };
+
   return (
     <>
       <div className="book-page">
@@ -20,7 +39,7 @@ const BookPage = () => {
           <div className="col-lg-3 col-sm-6">
             <div className="cover">
               <img
-                src="../../images/بیگانه.jpg"
+                src={bookService.cover(book?._id || "")}
                 alt="Cover"
                 className="img-fluid shadow"
               />
@@ -28,26 +47,11 @@ const BookPage = () => {
           </div>
           <div className="col-lg-9 col-sm-6 mt-4 mt-sm-0">
             <div className="info">
-              <p className="header-title">کتاب بیگانه</p>
+              <p className="header-title">{`کتاب ${book?.name}`}</p>
               <p className="body-title">درباره کتاب</p>
-              <p className="text">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga,
-                provident nihil. Fugit itaque mollitia quos minus deleniti dicta
-                assumenda ullam temporibus amet est, porro facilis laboriosam
-                quaerat eius. Ipsa odio a sint! Cumque molestiae fugit illum
-                repellendus dolore ratione officia pariatur perspiciatis
-                eveniet. Delectus, tenetur nostrum aperiam eius quam illum?
-              </p>
+              <p className="text">{book?.aboutBook}</p>
               <p className="body-title">درباره نویسنده</p>
-              <p className="text">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi
-                totam aliquam veniam magnam reiciendis asperiores ipsum optio
-                inventore exercitationem eius praesentium similique velit
-                consequuntur consequatur eos sit id, magni sapiente
-                necessitatibus non rem voluptatum consectetur quasi atque.
-                Corporis, nostrum dolorum nam optio unde provident animi,
-                pariatur exercitationem eligendi sint fugit.
-              </p>
+              <p className="text">{book?.aboutAuthor}</p>
             </div>
           </div>
         </div>
@@ -83,7 +87,7 @@ const BookPage = () => {
           </div>
         </div>
       </div>
-      <AskModal show={show} onClose={handleHide} />
+      <AskModal show={show} onClose={handleHide} name={book?.name || ""} />
     </>
   );
 };

@@ -8,4 +8,6 @@ export type Book = {
   genre: string;
   aboutBook: string;
   aboutAuthor: string;
+  favorate: boolean;
+  cover: string;
 };

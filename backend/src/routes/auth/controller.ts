@@ -45,4 +45,13 @@ export default new (class extends Validation {
 
     res.json({ data: null, token, response: "خوش آمدید" });
   }
+  async me(req: Request, res: Response) {
+    const { user_id } = (req as any).user_id;
+
+    const user = await User.findById(user_id);
+    if (!user)
+      return res.status(400).json({ data: null, response: "کاربری پیدا نشد" });
+
+    res.json({ data: user, response: "Ok" });
+  }
 })();

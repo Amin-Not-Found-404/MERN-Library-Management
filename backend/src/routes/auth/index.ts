@@ -1,10 +1,12 @@
 import express from "express";
 import Validation from "./validation.js";
 import Controller from "./controller.js";
+import protect from "../../middlewares/protect.js";
 
 const router = express.Router();
 
 router.post("/register",Validation.register(),Controller.validate.bind(Controller),Controller.register);
 router.post("/login",Validation.login(),Controller.validate.bind(Controller),Controller.login);
+router.get("/me",protect,Controller.me);
 
 export default router;
