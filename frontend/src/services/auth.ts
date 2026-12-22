@@ -15,6 +15,10 @@ class Auth extends Service {
     const response = this.http.get("/auth/me");
     return response;
   }
+  update(data: Signup) {
+    const response = this.http.put("/auth/update", data);
+    return response;
+  }
 }
 
 export default new Auth();

@@ -1,5 +1,8 @@
 import { Modal } from "react-bootstrap";
 import Input from "../components/input";
+import { useState } from "react";
+import type { Signup } from "../models/signup";
+import authService from "../services/auth";
 
 interface ChangeProps {
   show: boolean;
@@ -7,6 +10,23 @@ interface ChangeProps {
 }
 
 const ChangeModal = ({ show, onClose }: ChangeProps) => {
+  const [username, setUsername] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+
+  const confirm = async () => {
+    const data: Signup = { username, password, email };
+    try {
+      const response = await authService.update(data);
+      console.log(response.data.response);
+      setUsername("");
+      setPassword("");
+      setEmail("");
+    } catch (e: any) {
+      console.log(e.response.data.response);
+    }
+    onClose();
+  };
   return (
     <>
       <Modal show={show} backdrop="static" keyboard={false} onHide={onClose}>
@@ -18,13 +38,31 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
           <form>
             <div className="row m-0">
               <div className="col-12 my-2">
-                <Input type="text" id="username" label="نام کاربری" />
+                <Input
+                  type="text"
+                  id="username"
+                  label="نام کاربری"
+                  value={username}
+                  setValue={setUsername}
+                />
               </div>
               <div className="col-12 my-2">
-                <Input type="password" id="password" label="رمز عبور" />
+                <Input
+                  type="password"
+                  id="password"
+                  label="رمز عبور"
+                  value={password}
+                  setValue={setPassword}
+                />
               </div>
               <div className="col-12 my-2">
-                <Input type="email" id="email" label="ایمیل" />
+                <Input
+                  type="email"
+                  id="email"
+                  label="ایمیل"
+                  value={email}
+                  setValue={setEmail}
+                />
               </div>
             </div>
           </form>
@@ -33,7 +71,9 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
           <button className="btn btn-danger" onClick={onClose}>
             انصراف
           </button>
-          <button className="btn btn-success">تایید</button>
+          <button className="btn btn-success" onClick={confirm}>
+            تایید
+          </button>
         </Modal.Footer>
       </Modal>
     </>

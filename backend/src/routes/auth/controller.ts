@@ -54,4 +54,26 @@ export default new (class extends Validation {
 
     res.json({ data: user, response: "Ok" });
   }
+  async update(req: Request, res: Response) {
+    const { user_id } = (req as any).user_id;
+    const { username, password, email } = req.body;
+
+    const user = await User.findById(user_id);
+
+    if (!user)
+      return res.status(404).json({
+        data: null,
+        response: "کاربری با این نام کاربری یا ایمیل پیدا نشد",
+      });
+
+    const genSalt = await bcrypt.genSalt(10);
+    const hash = await bcrypt.hash(password, genSalt);
+
+    user.username = username;
+    user.password = hash;
+    user.email = email;
+
+    const result = await user.save();
+    res.json({ data: result, response: "کاربر با موفقیت به روز شد" });
+  }
 })();
