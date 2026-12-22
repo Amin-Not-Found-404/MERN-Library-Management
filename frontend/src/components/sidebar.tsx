@@ -49,6 +49,11 @@ const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
                   ثبت کتاب جدید
                 </Link>
               </li>
+              <li className="nav-item shadow-sm">
+                <Link to="/favorates" className="nav-link">
+                  مورد علاقه ها
+                </Link>
+              </li>
               {window.localStorage.getItem("token") ? (
                 <>
                   <li

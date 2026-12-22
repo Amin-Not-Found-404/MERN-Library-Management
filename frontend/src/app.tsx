@@ -6,6 +6,7 @@ import SignUpPage from "./pages/signUpPage";
 import AddBookPage from "./pages/addBookPage";
 import ProfilePage from "./pages/profilePage";
 import BookPage from "./pages/bookPage";
+import FavoratesPage from "./pages/favoratesPage";
 import MainPage from "./pages/mainPage";
 import Protect from "./components/protect";
 import NotFound from "./pages/notFound";
@@ -20,6 +21,7 @@ const App = () => {
           <Route element={<Protect />}>
             <Route path="/add" element={<AddBookPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/favorates" element={<FavoratesPage />} />
           </Route>
           <Route path="/book/:id" element={<BookPage />} />
           <Route path="/home" element={<Navigate to="/" />} />

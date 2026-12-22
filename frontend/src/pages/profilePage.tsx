@@ -3,10 +3,14 @@ import { useState, useEffect } from "react";
 import ChangeModal from "../components/changeModal";
 import authService from "../services/auth";
 import type { User } from "../models/user";
+import moment from "jalali-moment";
 
 const ProfilePage = () => {
   const [show, setShow] = useState<boolean>(false);
   const [user, setUser] = useState<User>();
+  const m = moment();
+  m.locale("fa");
+  const date = m.format("YYYY/MM/DD");
 
   useEffect(() => {
     execute();
@@ -44,7 +48,7 @@ const ProfilePage = () => {
             </p>
           </div>
           <div className="date">
-            <p>12/3/2026</p>
+            <p>{date}</p>
           </div>
           <div className="cover">
             <img src="./images/person.png" alt="Profile" className="shadow" />

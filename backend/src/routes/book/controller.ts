@@ -76,4 +76,8 @@ export default new (class extends Validation {
       res.json({ data: null, response: "نشان کتاب حذف شد" });
     }
   }
+  async getFavorates(req: Request, res: Response) {
+    const favorates = await Book.find({ favorate: true }).select("-cover.data");
+    res.json({ data: favorates, response: "Ok" });
+  }
 })();

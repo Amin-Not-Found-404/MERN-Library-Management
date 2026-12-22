@@ -24,6 +24,10 @@ class Book extends Service {
     const response = this.http.delete(`/book/${id}`);
     return response;
   }
+  getFavorates() {
+    const response = this.http.get("/book/favorates");
+    return response;
+  }
 }
 
 export default new Book();
