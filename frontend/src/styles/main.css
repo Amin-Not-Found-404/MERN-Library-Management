@@ -9,6 +9,7 @@
   --color-four: #dcdde1;
   --color-five: #2f3640;
   --transition: 0.2s;
+  --toastify-font-family: vazir;
 }
 * {
   font-family: vazir;

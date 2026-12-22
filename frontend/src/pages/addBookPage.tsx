@@ -3,6 +3,7 @@ import Input from "../components/input";
 import SubmitBtn from "../components/submitBtn";
 import { useState, type FormEvent } from "react";
 import bookService from "../services/book";
+import { toast } from "react-toastify";
 
 const AddBookPage = () => {
   const [name, setName] = useState<string>("");
@@ -35,6 +36,7 @@ const AddBookPage = () => {
       const response = await bookService.create(formData);
       const data = response.data;
       console.log(data.response);
+      toast.success(data.response);
     } catch (e: any) {
       console.log(e.response.data.response);
     }

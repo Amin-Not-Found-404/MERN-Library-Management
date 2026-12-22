@@ -3,6 +3,7 @@ import Input from "../components/input";
 import { useState } from "react";
 import type { Signup } from "../models/signup";
 import authService from "../services/auth";
+import { toast } from "react-toastify";
 
 interface ChangeProps {
   show: boolean;
@@ -18,10 +19,10 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
     const data: Signup = { username, password, email };
     try {
       const response = await authService.update(data);
-      console.log(response.data.response);
       setUsername("");
       setPassword("");
       setEmail("");
+      toast.success(response.data.response);
     } catch (e: any) {
       console.log(e.response.data.response);
     }

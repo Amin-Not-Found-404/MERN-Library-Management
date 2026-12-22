@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router";
 import { useState, type FormEvent } from "react";
 import type { Login } from "../models/login";
 import authService from "../services/auth";
+import { toast } from "react-toastify";
 
 const LoginPage = () => {
   const [username, setUsername] = useState<string>("");
@@ -24,9 +25,8 @@ const LoginPage = () => {
       const data = response.data;
       const token = data.token;
       window.localStorage.setItem("token", token);
-      // navigate("/home");
-      window.location.assign("/home");
-      console.log(data.response);
+      navigate("/home");
+      toast.success(data.response);
       setUsername("");
       setPassword("");
     } catch (e: any) {

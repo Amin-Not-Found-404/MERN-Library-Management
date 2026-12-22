@@ -11,10 +11,12 @@ import MainPage from "./pages/mainPage";
 import Protect from "./components/protect";
 import NotFound from "./pages/notFound";
 import { Routes, Route, Navigate } from "react-router";
+import { ToastContainer } from "react-toastify";
 
 const App = () => {
   return (
     <>
+      <ToastContainer rtl />
       <Routes>
         <Route element={<MainPage />}>
           <Route path="/" element={<HomePage />} />
