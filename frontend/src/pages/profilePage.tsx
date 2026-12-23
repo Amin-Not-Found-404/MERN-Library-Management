@@ -68,7 +68,15 @@ const ProfilePage = () => {
               <p className="title">دیدگاه هایی که ثبت کردی</p>
               <div className="alert alert-success shadow-sm">
                 <ul>
-                  <li>هیچ دیدگاهی نداری</li>
+                  {user?.comments.length === 0 ? (
+                    <li>هیچ دیدگاهی نداری</li>
+                  ) : (
+                    user?.comments.map((comment, index) => (
+                      <li
+                        key={index}
+                      >{`درباره کتاب ${comment.book_name}: ${comment.text}`}</li>
+                    ))
+                  )}
                 </ul>
               </div>
             </div>
@@ -76,7 +84,7 @@ const ProfilePage = () => {
               <p className="title">کتاب هایی که درخواست کردی</p>
               <div className="alert alert-success shadow-sm">
                 <ul>
-                  <li>هیچ کتابی نداری</li>
+                  <li>هیچ درخواستی ندادی</li>
                 </ul>
               </div>
             </div>

@@ -5,10 +5,12 @@ import type { Book } from "../models/book";
 import bookService from "../services/book";
 import { useParams } from "react-router";
 import { toast } from "react-toastify";
+import authService from "../services/auth";
 
 const BookPage = () => {
   const [show, setShow] = useState<boolean>(false);
   const [book, setBook] = useState<Book>();
+  const [comment, setComment] = useState<string>("");
 
   const { id } = useParams();
 
@@ -33,12 +35,24 @@ const BookPage = () => {
     }
   };
 
-  const handleComment = (): void => {
+  const handleComment = async () => {
     if (!window.localStorage.getItem("token"))
-      toast.warning("ابتدا باید وارد حسابت بشی");
+      return toast.warning("ابتدا باید وارد حسابت بشی");
+    if (comment === "") return toast.error("هنوز دیدگاهت رو ننوشتی");
+
+    try {
+      const response = await authService.comment({
+        text: comment,
+        book_id: id || "",
+      });
+      setComment("");
+      toast.success(response.data.response);
+    } catch (e: any) {
+      toast.error(e.response.data.resposne);
+    }
   };
 
-  const handleRequest = (): void => {
+  const handleRequest = async () => {
     if (!window.localStorage.getItem("token"))
       toast.warning("ابتدا باید وارد حسابت بشی");
     else {
@@ -75,6 +89,8 @@ const BookPage = () => {
             <textarea
               className="form-control shadow"
               placeholder="اینجا بنویس..."
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
             ></textarea>
             <button
               className="btn btn-primary w-100 mt-2"

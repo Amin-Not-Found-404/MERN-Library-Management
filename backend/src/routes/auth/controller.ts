@@ -4,6 +4,7 @@ import User from "../../models/user.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import config from "config";
+import Book from "../../models/book.js";
 
 export default new (class extends Validation {
   async register(req: Request, res: Response) {
@@ -44,6 +45,30 @@ export default new (class extends Validation {
     const token = jwt.sign({ user_id: user._id }, config.get("jwt_key"));
 
     res.json({ data: null, token, response: "خوش آمدید" });
+  }
+  async comment(req: Request, res: Response) {
+    const { text, book_id } = req.body;
+
+    const book = await Book.findById(book_id);
+    if (!book)
+      return res
+        .status(404)
+        .json({ data: null, response: "کتابی با این شناسه پیدا نشد" });
+
+    const { user_id } = (req as any).user_id;
+
+    const user = await User.findById(user_id);
+    if (!user)
+      return res
+        .status(404)
+        .json({ data: null, response: "کاربری با این شناسه پیدا نشد" });
+
+    user.comments.push({ text, book_id: book_id, book_name: book.name });
+    const result = await user.save();
+    res.status(201).json({
+      data: { comment: { text, book_name: book.name } },
+      response: "دیدگاه با موفقیت ثبت شد",
+    });
   }
   async me(req: Request, res: Response) {
     const { user_id } = (req as any).user_id;

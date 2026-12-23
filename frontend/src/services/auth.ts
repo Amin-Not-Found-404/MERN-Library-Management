@@ -1,6 +1,7 @@
 import Service from "./main";
 import type { Signup } from "../models/signup";
 import type { Login } from "../models/login";
+import type { Comment } from "../models/comment";
 
 class Auth extends Service {
   register(data: Signup) {
@@ -17,6 +18,10 @@ class Auth extends Service {
   }
   update(data: Signup) {
     const response = this.http.put("/auth/update", data);
+    return response;
+  }
+  comment(data: Comment) {
+    const response = this.http.post("/auth/comment", data);
     return response;
   }
 }

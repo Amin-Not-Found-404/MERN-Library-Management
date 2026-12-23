@@ -19,13 +19,13 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
     const data: Signup = { username, password, email };
     try {
       const response = await authService.update(data);
-      setUsername("");
-      setPassword("");
-      setEmail("");
       toast.success(response.data.response);
     } catch (e: any) {
       toast.error("اطلاعات وارد شده معتبر نیست");
     }
+    setUsername("");
+    setPassword("");
+    setEmail("");
     onClose();
   };
   return (
