@@ -5,4 +5,5 @@ export type User = {
   password: string;
   email: string;
   comments: Comment[];
+  requests: { book_name: string }[];
 };

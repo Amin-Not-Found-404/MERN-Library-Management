@@ -84,7 +84,15 @@ const ProfilePage = () => {
               <p className="title">کتاب هایی که درخواست کردی</p>
               <div className="alert alert-success shadow-sm">
                 <ul>
-                  <li>هیچ درخواستی ندادی</li>
+                  {user?.requests.length === 0 ? (
+                    <li>هیچ درخواستی ندادی</li>
+                  ) : (
+                    user?.requests.map((request, index) => (
+                      <li
+                        key={index}
+                      >{`درخواست برای کتاب ${request.book_name} ثبت شده است`}</li>
+                    ))
+                  )}
                 </ul>
               </div>
             </div>

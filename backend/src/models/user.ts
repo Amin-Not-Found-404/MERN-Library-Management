@@ -15,6 +15,15 @@ const userSchema = new mongoose.Schema({
     ],
     default: [],
   },
+  requests: {
+    type: [
+      {
+        book_id: { type: mongoose.Schema.ObjectId },
+        book_name: { type: String },
+      },
+    ],
+    default: [],
+  },
 });
 
 const User = mongoose.model("user", userSchema);

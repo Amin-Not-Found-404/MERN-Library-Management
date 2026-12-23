@@ -24,6 +24,10 @@ class Auth extends Service {
     const response = this.http.post("/auth/comment", data);
     return response;
   }
+  request(book_id: string) {
+    const response = this.http.post(`/auth/request/${book_id}`, {});
+    return response;
+  }
 }
 
 export default new Auth();
