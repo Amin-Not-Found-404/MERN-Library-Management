@@ -24,7 +24,7 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
       setEmail("");
       toast.success(response.data.response);
     } catch (e: any) {
-      console.log(e.response.data.response);
+      toast.error("اطلاعات وارد شده معتبر نیست");
     }
     onClose();
   };

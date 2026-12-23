@@ -6,10 +6,12 @@ import { useState, type FormEvent } from "react";
 import type { Login } from "../models/login";
 import authService from "../services/auth";
 import { toast } from "react-toastify";
+import Alert from "../components/alert";
 
 const LoginPage = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [errors, setErrors] = useState<string[] | string>([]);
 
   const navigate = useNavigate();
 
@@ -30,12 +32,13 @@ const LoginPage = () => {
       setUsername("");
       setPassword("");
     } catch (e: any) {
-      console.log(e.response.data.response);
+      setErrors(e.response.data.response);
     }
   };
 
   return (
     <>
+      {errors.length !== 0 && <Alert errors={errors} />}
       <div className="login-page d-flex justify-content-center align-items-center">
         <div className="wrapper shadow">
           <form noValidate onSubmit={handleSubmit}>

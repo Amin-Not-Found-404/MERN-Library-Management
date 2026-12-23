@@ -4,6 +4,7 @@ import AskModal from "../components/askModal";
 import type { Book } from "../models/book";
 import bookService from "../services/book";
 import { useParams } from "react-router";
+import { toast } from "react-toastify";
 
 const BookPage = () => {
   const [show, setShow] = useState<boolean>(false);
@@ -29,6 +30,19 @@ const BookPage = () => {
       setBook(response.data.data);
     } catch (e: any) {
       console.log(e.rseponse.data.response);
+    }
+  };
+
+  const handleComment = (): void => {
+    if (!window.localStorage.getItem("token"))
+      toast.warning("ابتدا باید وارد حسابت بشی");
+  };
+
+  const handleRequest = (): void => {
+    if (!window.localStorage.getItem("token"))
+      toast.warning("ابتدا باید وارد حسابت بشی");
+    else {
+      handleShow();
     }
   };
 
@@ -62,7 +76,12 @@ const BookPage = () => {
               className="form-control shadow"
               placeholder="اینجا بنویس..."
             ></textarea>
-            <button className="btn btn-primary w-100 mt-2">ارسال دیدگاه</button>
+            <button
+              className="btn btn-primary w-100 mt-2"
+              onClick={handleComment}
+            >
+              ارسال دیدگاه
+            </button>
           </div>
           <div className="col-md-6 mt-3 mt-md-0">
             <p className="footer-title">درخواست امانت کتاب</p>
@@ -81,7 +100,10 @@ const BookPage = () => {
                 هر کتاب دو هفته اعتبار داره. حواست باشه!
               </li>
             </ul>
-            <button className="btn btn-primary w-100 mt-2" onClick={handleShow}>
+            <button
+              className="btn btn-primary w-100 mt-2"
+              onClick={handleRequest}
+            >
               ثبت درخواست امانت
             </button>
           </div>

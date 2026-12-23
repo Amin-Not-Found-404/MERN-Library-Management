@@ -35,7 +35,9 @@ const FavoratesPage = () => {
     <>
       <div className="row my-3">
         {books.length === 0 ? (
-          ""
+          <h1 className="text-center" style={{ marginTop: "40vh" }}>
+            لیست علاقه مندی هات خالیه!
+          </h1>
         ) : (
           <>
             {books.map((book, index) => {

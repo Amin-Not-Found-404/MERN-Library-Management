@@ -2,15 +2,19 @@ import "../styles/loginPage.css";
 import "../styles/signUpPage.css";
 import Input from "../components/input";
 import SubmitBtn from "../components/submitBtn";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useState, type FormEvent } from "react";
 import authService from "../services/auth";
 import type { Signup } from "../models/signup";
+import Alert from "../components/alert";
 
 const SignUpPage = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [email, setEmail] = useState<string>("");
+  const [errors, setErrors] = useState<string[] | string>([]);
+
+  const navigate = useNavigate();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -27,13 +31,15 @@ const SignUpPage = () => {
       setUsername("");
       setPassword("");
       setEmail("");
+      navigate("/login");
     } catch (e: any) {
-      console.log(e.response.data.response);
+      setErrors(e.response.data.response);
     }
   };
 
   return (
     <>
+      {errors.length !== 0 && <Alert errors={errors} />}
       <div className="sign-up">
         <div className="login-page d-flex justify-content-center align-items-center">
           <div className="wrapper shadow">

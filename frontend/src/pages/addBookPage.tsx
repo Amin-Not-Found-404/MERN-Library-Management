@@ -4,6 +4,7 @@ import SubmitBtn from "../components/submitBtn";
 import { useState, type FormEvent } from "react";
 import bookService from "../services/book";
 import { toast } from "react-toastify";
+import Alert from "../components/alert";
 
 const AddBookPage = () => {
   const [name, setName] = useState<string>("");
@@ -15,6 +16,7 @@ const AddBookPage = () => {
   const [aboutBook, setAboutBook] = useState<string>("");
   const [aboutAuthor, setAboutAuthor] = useState<string>("");
   const [cover, setCover] = useState<File | null>(null);
+  const [errors, setErrors] = useState<string[] | string>([]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -38,12 +40,13 @@ const AddBookPage = () => {
       console.log(data.response);
       toast.success(data.response);
     } catch (e: any) {
-      console.log(e.response.data.response);
+      setErrors(e.response.data.response);
     }
   };
 
   return (
     <>
+      {errors.length !== 0 && <Alert errors={errors} />}
       <div className="add-book d-flex justify-content-center align-items-center">
         <div className="wrapper shadow">
           <form noValidate onSubmit={handleSubmit}>

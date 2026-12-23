@@ -31,29 +31,33 @@ const CardComponent = ({
   const navigate = useNavigate();
 
   const handleRemove = async () => {
-    try {
-      const response = await bookService.remove(data._id);
-      console.log(response.data.response);
-      onRemoveBook(data._id);
-      toast.success(`کتاب ${data.name} با موفقیت پاک شد`);
-    } catch (e: any) {
-      toast.error(e.response.data.response);
-    }
+    if (window.localStorage.getItem("token")) {
+      try {
+        const response = await bookService.remove(data._id);
+        console.log(response.data.response);
+        onRemoveBook(data._id);
+        toast.success(`کتاب ${data.name} با موفقیت پاک شد`);
+      } catch (e: any) {
+        toast.error(e.response.data.response);
+      }
+    } else toast.warning("ابتدا باید وارد حسابت بشی");
   };
 
   const handleFavorate = async () => {
-    try {
-      const response = await bookService.favorate(data._id);
-      onFavorateBook(data._id);
-      setFavorate(!favorate);
-      if (!favorate) {
-        toast.info(`کتاب ${data.name} به علاقه مندی ها اضافه شد`);
-      } else {
-        toast.info(`کتاب ${data.name} از علاقه مندی ها پاک شد`);
+    if (window.localStorage.getItem("token")) {
+      try {
+        const response = await bookService.favorate(data._id);
+        onFavorateBook(data._id);
+        setFavorate(!favorate);
+        if (!favorate) {
+          toast.info(`کتاب ${data.name} به علاقه مندی ها اضافه شد`);
+        } else {
+          toast.info(`کتاب ${data.name} از علاقه مندی ها پاک شد`);
+        }
+      } catch (e: any) {
+        console.log(e.response.data.response);
       }
-    } catch (e: any) {
-      console.log(e.response.data.response);
-    }
+    } else toast.warning("ابتدا باید وارد حسابت بشی");
   };
 
   return (
