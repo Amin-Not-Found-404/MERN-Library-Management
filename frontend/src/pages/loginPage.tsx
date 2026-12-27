@@ -12,6 +12,7 @@ const LoginPage = () => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [errors, setErrors] = useState<string[] | string>([]);
+  const [loadSubmit, setLoadSubmit] = useState<boolean>(true);
 
   const navigate = useNavigate();
 
@@ -23,6 +24,7 @@ const LoginPage = () => {
     };
 
     try {
+      setLoadSubmit(false);
       const response = await authService.login(auth);
       const data = response.data;
       const token = data.token;
@@ -33,6 +35,7 @@ const LoginPage = () => {
       setPassword("");
     } catch (e: any) {
       setErrors(e.response.data.response);
+      setLoadSubmit(true);
     }
   };
 
@@ -57,7 +60,7 @@ const LoginPage = () => {
               value={password}
               setValue={setPassword}
             />
-            <SubmitBtn label="ورود" />
+            <SubmitBtn label="ورود" loadSubmit={loadSubmit} />
             <div className="login-page-link">
               <Link to="/signup" className="link">
                 ثبت نام نکرده ام

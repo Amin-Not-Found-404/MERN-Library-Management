@@ -2,11 +2,14 @@ import CardComponent from "../components/card";
 import { useState, useEffect } from "react";
 import bookService from "../services/book";
 import type { Book } from "../models/book";
+import CardsSkeleton from "../components/cardsSkeleton";
 
 const FavoratesPage = () => {
   const [books, setBooks] = useState<Book[]>([]);
+  const [load, setLoad] = useState<boolean>(false);
   useEffect(() => {
     execute();
+    setLoad(true);
   }, []);
   const execute = async () => {
     try {
@@ -33,26 +36,30 @@ const FavoratesPage = () => {
 
   return (
     <>
-      <div className="row my-3">
-        {books.length === 0 ? (
-          <h1 className="text-center" style={{ marginTop: "40vh" }}>
-            لیست علاقه مندی هات خالیه!
-          </h1>
-        ) : (
-          <>
-            {books.map((book, index) => {
-              return (
-                <CardComponent
-                  key={index}
-                  data={book}
-                  onRemoveBook={onRemoveBook}
-                  onFavorateBook={onFavorateBook}
-                />
-              );
-            })}
-          </>
-        )}
-      </div>
+      {load === false ? (
+        <CardsSkeleton />
+      ) : (
+        <div className="row my-3">
+          {books.length === 0 ? (
+            <h1 className="text-center" style={{ marginTop: "40vh" }}>
+              لیست علاقه مندی هات خالیه!
+            </h1>
+          ) : (
+            <>
+              {books.map((book, index) => {
+                return (
+                  <CardComponent
+                    key={index}
+                    data={book}
+                    onRemoveBook={onRemoveBook}
+                    onFavorateBook={onFavorateBook}
+                  />
+                );
+              })}
+            </>
+          )}
+        </div>
+      )}
     </>
   );
 };

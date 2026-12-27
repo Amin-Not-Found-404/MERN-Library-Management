@@ -20,6 +20,7 @@ const CardComponent = ({
 }: CardComponentProps) => {
   const [show, setShow] = useState<boolean>(false);
   const [favorate, setFavorate] = useState<boolean>(data.favorate);
+  const [loadFavorate, setLoadFavorate] = useState<boolean>(true);
 
   const handleShow = (): void => {
     setShow(true);
@@ -46,6 +47,7 @@ const CardComponent = ({
   const handleFavorate = async () => {
     if (window.localStorage.getItem("token")) {
       try {
+        setLoadFavorate(false);
         const response = await bookService.favorate(data._id);
         onFavorateBook(data._id);
         setFavorate(!favorate);
@@ -54,6 +56,7 @@ const CardComponent = ({
         } else {
           toast.info(`کتاب ${data.name} از علاقه مندی ها پاک شد`);
         }
+        setLoadFavorate(true);
       } catch (e: any) {
         console.log(e.response.data.response);
       }
@@ -97,7 +100,7 @@ const CardComponent = ({
               </div>
               <div className="col-4">
                 <button
-                  className="btn btn-warning w-100"
+                  className={`btn btn-warning w-100 ${loadFavorate === false ? "disabled" : ""}`}
                   onClick={handleFavorate}
                 >
                   <i

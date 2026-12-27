@@ -17,6 +17,7 @@ const AddBookPage = () => {
   const [aboutAuthor, setAboutAuthor] = useState<string>("");
   const [cover, setCover] = useState<File | null>(null);
   const [errors, setErrors] = useState<string[] | string>([]);
+  const [loadSubmit, setLoadSubmit] = useState<boolean>(true);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -35,13 +36,23 @@ const AddBookPage = () => {
     cover && formData.append("cover", cover);
 
     try {
+      setLoadSubmit(false);
       const response = await bookService.create(formData);
       const data = response.data;
-      console.log(data.response);
       toast.success(data.response);
+      setName("");
+      setAuthor("");
+      setTranslator("");
+      setPublisher("");
+      setSubject("");
+      setGenre("");
+      setAboutBook("");
+      setAboutAuthor("");
+      setCover(null);
     } catch (e: any) {
       setErrors(e.response.data.response);
     }
+    setLoadSubmit(true);
   };
 
   return (
@@ -134,7 +145,7 @@ const AddBookPage = () => {
             </div>
             <div className="row m-0 d-flex justify-content-center align-items-center">
               <div className="col-sm-4 my-sm-5 my-2">
-                <SubmitBtn label="افزودن" />
+                <SubmitBtn label="افزودن" loadSubmit={loadSubmit} />
               </div>
             </div>
           </form>

@@ -13,6 +13,7 @@ const SignUpPage = () => {
   const [password, setPassword] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [errors, setErrors] = useState<string[] | string>([]);
+  const [loadSubmit, setLoadSubmit] = useState<boolean>(true);
 
   const navigate = useNavigate();
 
@@ -25,6 +26,7 @@ const SignUpPage = () => {
     };
 
     try {
+      setLoadSubmit(false);
       const response = await authService.register(auth);
       const data = response.data;
       console.log(data.response);
@@ -34,6 +36,7 @@ const SignUpPage = () => {
       navigate("/login");
     } catch (e: any) {
       setErrors(e.response.data.response);
+      setLoadSubmit(true);
     }
   };
 
@@ -66,7 +69,7 @@ const SignUpPage = () => {
                 value={email}
                 setValue={setEmail}
               />
-              <SubmitBtn label="ثبت" />
+              <SubmitBtn label="ثبت" loadSubmit={loadSubmit} />
               <div className="login-page-link">
                 <Link to="/login" className="link">
                   ثبت نام کرده ام
