@@ -2,11 +2,12 @@ import "../styles/loginPage.css";
 import Input from "../components/input";
 import SubmitBtn from "../components/submitBtn";
 import { Link, useNavigate } from "react-router";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, useContext } from "react";
 import type { Login } from "../models/login";
 import authService from "../services/auth";
 import { toast } from "react-toastify";
 import Alert from "../components/alert";
+import AuthContext from "../contexts/authContext";
 
 const LoginPage = () => {
   const [username, setUsername] = useState<string>("");
@@ -15,6 +16,8 @@ const LoginPage = () => {
   const [loadSubmit, setLoadSubmit] = useState<boolean>(true);
 
   const navigate = useNavigate();
+
+  const context = useContext(AuthContext);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -29,6 +32,7 @@ const LoginPage = () => {
       const data = response.data;
       const token = data.token;
       window.localStorage.setItem("token", token);
+      context && context.setToken(token);
       navigate("/home");
       toast.success(data.response);
       setUsername("");

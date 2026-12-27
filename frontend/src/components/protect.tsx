@@ -1,14 +1,11 @@
 import { Navigate, Outlet } from "react-router";
+import { useContext } from "react";
+import AuthContext from "../contexts/authContext";
 
 const Protect = () => {
+  const context = useContext(AuthContext);
   return (
-    <>
-      {window.localStorage.getItem("token") ? (
-        <Outlet />
-      ) : (
-        <Navigate to="/login" />
-      )}
-    </>
+    <>{context && context.token ? <Outlet /> : <Navigate to="/login" />}</>
   );
 };
 
