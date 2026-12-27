@@ -28,6 +28,10 @@ class Book extends Service {
     const response = this.http.get("/book/favorates");
     return response;
   }
+  search(q: string | null) {
+    const response = this.http.get(`/book/search/?q=${q}`);
+    return response;
+  }
 }
 
 export default new Book();

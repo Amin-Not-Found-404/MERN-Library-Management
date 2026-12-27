@@ -80,6 +80,10 @@ const BookPage = () => {
                     src={bookService.cover(book?._id || "")}
                     alt="Cover"
                     className="img-fluid shadow"
+                    onError={(e) =>
+                      (e.currentTarget.src =
+                        "../../public/images/Library-3.jpg")
+                    }
                   />
                 </div>
               </div>

@@ -1,5 +1,8 @@
 import "../styles/sidebar.css";
 import { Link } from "react-router";
+import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router";
+import { toast } from "react-toastify";
 
 interface SidebarProps {
   toggle: boolean;
@@ -7,6 +10,25 @@ interface SidebarProps {
 }
 
 const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [search, setSearch] = useState<string>(
+    searchParams.get("search") || "",
+  );
+  const [activeSearch, setActiveSearch] = useState<boolean>(
+    searchParams.get("search") ? true : false,
+  );
+  const handleSearch = () => {
+    if (!search) return toast.warning("چیزی برا جست و جو وارد نکردی");
+    if (!activeSearch) {
+      setActiveSearch(true);
+      navigate(`/?search=${encodeURIComponent(search)}`);
+    } else {
+      setActiveSearch(false);
+      setSearch("");
+      navigate("/home");
+    }
+  };
   return (
     <>
       <div className={`sidebar shadow ${toggle ? "active" : ""}`}>
@@ -26,9 +48,15 @@ const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
                 type="text"
                 placeholder="کتاب مورد نظرت رو وارد کن..."
                 className="form-control"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
-              <button className="find btn btn-primary">
-                <i className="bi bi-search"></i>
+              <button className="find btn btn-primary" onClick={handleSearch}>
+                {activeSearch ? (
+                  <i className="bi bi-x"></i>
+                ) : (
+                  <i className="bi bi-search"></i>
+                )}
               </button>
             </div>
           </div>

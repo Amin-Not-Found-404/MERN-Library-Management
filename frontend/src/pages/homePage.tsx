@@ -3,14 +3,26 @@ import { useState, useEffect } from "react";
 import bookService from "../services/book";
 import type { Book } from "../models/book";
 import CardsSkeleton from "../components/cardsSkeleton";
+import { useSearchParams } from "react-router";
+import { toast } from "react-toastify";
 
 const HomePage = () => {
   const [books, setBooks] = useState<Book[]>([]);
   const [load, setLoad] = useState<boolean>(false);
+
+  const [searchParams] = useSearchParams();
+
   useEffect(() => {
     execute();
     setLoad(true);
   }, []);
+
+  useEffect(() => {
+    const query = searchParams.get("search");
+    if (!query) return;
+    onSearch(query);
+  }, [searchParams]);
+
   const execute = async () => {
     try {
       const response = await bookService.getAll();
@@ -32,6 +44,15 @@ const HomePage = () => {
       return book;
     });
     setBooks(updateBooks);
+  };
+
+  const onSearch = async (q: string) => {
+    try {
+      const response = await bookService.search(q);
+      setBooks(response.data.data);
+    } catch (e: any) {
+      toast.error(e.response.data.response);
+    }
   };
 
   return (

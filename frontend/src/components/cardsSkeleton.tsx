@@ -7,7 +7,7 @@ const CardsSkeleton = () => {
       <div className="row my-3">
         {Array(4)
           .fill({})
-          .map((index) => {
+          .map((item, index) => {
             return (
               <div
                 className="col-lg-3 col-md-4 col-sm-6 p-2 px-4 px-sm-2"

@@ -73,6 +73,9 @@ const CardComponent = ({
                 src={bookService.cover(data._id)}
                 alt="Cover"
                 className="img-fluid"
+                onError={(e) =>
+                  (e.currentTarget.src = "./images/Library-3.jpg")
+                }
               />
             </div>
           </Card.Header>

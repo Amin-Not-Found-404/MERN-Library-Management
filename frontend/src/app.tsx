@@ -21,7 +21,7 @@ const App = () => {
   );
   return (
     <>
-      <ToastContainer rtl />
+      <ToastContainer rtl position="bottom-right" />
       <AuthContext.Provider value={{ token, setToken }}>
         <Routes>
           <Route element={<MainPage />}>

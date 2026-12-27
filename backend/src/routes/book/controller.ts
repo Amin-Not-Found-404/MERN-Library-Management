@@ -13,6 +13,25 @@ export default new (class extends Validation {
       return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
     res.json({ data: book, response: "Ok" });
   }
+  async search(req: Request, res: Response) {
+    const q = req.query.q as string;
+    if (!q)
+      return res
+        .status(400)
+        .json({ data: null, response: "جست و جو ناموفق بود" });
+
+    const books = await Book.find({
+      $or: [
+        { name: { $regex: q, $options: "i" } },
+        { author: { $regex: q, $options: "i" } },
+        { translator: { $regex: q, $options: "i" } },
+      ],
+    }).select("-cover.data");
+    if (!books || books.length === 0)
+      return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
+
+    res.json({ data: books, response: "Ok" });
+  }
   async getBookCover(req: Request, res: Response) {
     const book = await Book.findById(req.params.id);
     if (!book || !book.cover?.contentType || !book.cover?.data)
