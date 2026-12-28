@@ -1,7 +1,7 @@
 import axios from "axios";
 
 class Service {
-  base = "http://localhost:3000/api";
+  base = "https://mern-library-management-o8g7.onrender.com/api";
   http = axios.create({
     baseURL: this.base,
   });
