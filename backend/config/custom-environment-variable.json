@@ -1,0 +1,6 @@
+{
+  "DB": {
+    "address": "DB_URI"
+  },
+  "jwt_key": "JWT_KEY"
+}

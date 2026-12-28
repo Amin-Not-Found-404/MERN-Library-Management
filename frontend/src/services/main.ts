@@ -1,10 +1,10 @@
 import axios from "axios";
 
 class Service {
-  http = axios.create({
-    baseURL: "http://localhost:3000/api",
-  });
   base = "http://localhost:3000/api";
+  http = axios.create({
+    baseURL: this.base,
+  });
 
   constructor() {
     this.http.interceptors.request.use((config) => {

@@ -7,6 +7,7 @@ import { useState, type FormEvent } from "react";
 import authService from "../services/auth";
 import type { Signup } from "../models/signup";
 import Alert from "../components/alert";
+import { toast } from "react-toastify";
 
 const SignUpPage = () => {
   const [username, setUsername] = useState<string>("");
@@ -29,7 +30,7 @@ const SignUpPage = () => {
       setLoadSubmit(false);
       const response = await authService.register(auth);
       const data = response.data;
-      console.log(data.response);
+      toast.success(data.response);
       setUsername("");
       setPassword("");
       setEmail("");

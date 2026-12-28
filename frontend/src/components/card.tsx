@@ -48,7 +48,7 @@ const CardComponent = ({
     if (window.localStorage.getItem("token")) {
       try {
         setLoadFavorate(false);
-        const response = await bookService.favorate(data._id);
+        await bookService.favorate(data._id);
         onFavorateBook(data._id);
         setFavorate(!favorate);
         if (!favorate) {

@@ -11,9 +11,11 @@ export default (req: Request, res: Response, next: NextFunction) => {
   const verify = jwt.verify(token, config.get("jwt_key"));
 
   if (!verify)
-    return res.status(403).json({ data: null, response: "Token is not Verified" });
+    return res
+      .status(403)
+      .json({ data: null, response: "Token is not Verified" });
 
-  const decode = jwt.decode(token,config.get("jwt_key"));
+  const decode = jwt.decode(token, config.get("jwt_key"));
 
   (req as any).user_id = decode;
 

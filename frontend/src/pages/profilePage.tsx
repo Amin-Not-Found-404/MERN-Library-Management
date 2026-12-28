@@ -10,19 +10,20 @@ const ProfilePage = () => {
   const [show, setShow] = useState<boolean>(false);
   const [user, setUser] = useState<User>();
   const [load, setLoad] = useState<boolean>(false);
+
   const m = moment();
   m.locale("fa");
   const date = m.format("YYYY/MM/DD");
 
   useEffect(() => {
     execute();
-    setLoad(true);
   }, []);
 
   const execute = async () => {
     try {
       const response = await authService.me();
       setUser(response.data.data);
+      setLoad(true);
     } catch (e: any) {
       console.log(e.response.data.response);
     }

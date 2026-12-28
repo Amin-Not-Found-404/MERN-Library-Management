@@ -14,7 +14,6 @@ const HomePage = () => {
 
   useEffect(() => {
     execute();
-    setLoad(true);
   }, []);
 
   useEffect(() => {
@@ -28,6 +27,7 @@ const HomePage = () => {
       const response = await bookService.getAll();
       const data = response.data;
       setBooks(data.data);
+      setLoad(true);
     } catch (e: any) {
       console.log(e.response.data.response);
     }
@@ -48,8 +48,10 @@ const HomePage = () => {
 
   const onSearch = async (q: string) => {
     try {
+      setLoad(false);
       const response = await bookService.search(q);
       setBooks(response.data.data);
+      setLoad(true);
     } catch (e: any) {
       toast.error(e.response.data.response);
     }

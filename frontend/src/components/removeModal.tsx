@@ -1,4 +1,5 @@
 import { Modal } from "react-bootstrap";
+import { useState } from "react";
 
 interface RemoveModalProps {
   show: boolean;
@@ -8,6 +9,7 @@ interface RemoveModalProps {
 }
 
 const RemoveModal = ({ show, onClose, name, onRemove }: RemoveModalProps) => {
+  const [removeLoad, setRemoveLoad] = useState<boolean>(true);
   return (
     <>
       <Modal show={show} backdrop="static" keyboard={false} onHide={onClose}>
@@ -25,10 +27,12 @@ const RemoveModal = ({ show, onClose, name, onRemove }: RemoveModalProps) => {
             نه
           </button>
           <button
-            className="btn btn-success w-25"
+            className={`btn btn-success w-25 ${removeLoad ? "" : "disabled"}`}
             onClick={() => {
-              onClose();
+              setRemoveLoad(false);
               onRemove();
+              onClose();
+              setRemoveLoad(true);
             }}
           >
             آره

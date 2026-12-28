@@ -19,7 +19,6 @@ const BookPage = () => {
 
   useEffect(() => {
     execute();
-    setLoad(true);
   }, []);
 
   const handleShow = (): void => {
@@ -34,6 +33,7 @@ const BookPage = () => {
     try {
       const response = await bookService.getOne(id || "");
       setBook(response.data.data);
+      setLoad(true);
     } catch (e: any) {
       console.log(e.rseponse.data.response);
     }
@@ -44,18 +44,18 @@ const BookPage = () => {
       return toast.warning("ابتدا باید وارد حسابت بشی");
     if (comment === "") return toast.error("هنوز دیدگاهت رو ننوشتی");
 
+    setLoadComment(false);
     try {
-      setLoadComment(false);
       const response = await authService.comment({
         text: comment,
         book_id: id || "",
       });
       setComment("");
       toast.success(response.data.response);
-      setLoadComment(true);
     } catch (e: any) {
       toast.error(e.response.data.resposne);
     }
+    setLoadComment(true);
   };
 
   const handleRequest = async () => {

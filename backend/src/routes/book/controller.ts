@@ -75,9 +75,18 @@ export default new (class extends Validation {
       .json({ data: result, response: "کتاب جدید با موفقیت اضافه شد" });
   }
   async removeBook(req: Request, res: Response) {
+    const books = await Book.find({});
+
+    if (books && books.length <= 1)
+      return res
+        .status(400)
+        .json({ data: null, response: "نمی تونی همه کتاب ها رو پاک کنی" });
+
     const book = await Book.findByIdAndDelete(req.params.id);
+
     if (!book)
       return res.status(404).json({ data: null, response: "کتابی پیدا نشد" });
+
     res.json({ data: book, response: "کتاب با موفقیت حذف شد" });
   }
   async favorateBook(req: Request, res: Response) {

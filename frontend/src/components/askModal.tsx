@@ -2,6 +2,7 @@ import { Modal } from "react-bootstrap";
 import { useParams } from "react-router";
 import authService from "../services/auth";
 import { toast } from "react-toastify";
+import { useState } from "react";
 
 interface AskModalProps {
   show: boolean;
@@ -11,15 +12,20 @@ interface AskModalProps {
 
 const AskModal = ({ show, onClose, name }: AskModalProps) => {
   const { id } = useParams();
+  const [requestLoad, setRequestLoad] = useState<boolean>(true);
+
   const handleRequest = async () => {
+    setRequestLoad(false);
     try {
       const response = await authService.request(id || "");
       toast.success(response.data.response);
     } catch (e: any) {
       toast.error(e.response.data.response);
     }
+    setRequestLoad(true);
     onClose();
   };
+
   return (
     <>
       <Modal show={show} backdrop="static" keyboard={false} onHide={onClose}>
@@ -36,7 +42,10 @@ const AskModal = ({ show, onClose, name }: AskModalProps) => {
           <button className="btn btn-danger w-25" onClick={onClose}>
             نه
           </button>
-          <button className="btn btn-success w-25" onClick={handleRequest}>
+          <button
+            className={`btn btn-success w-25 ${requestLoad ? "" : "disabled"}`}
+            onClick={handleRequest}
+          >
             آره
           </button>
         </Modal.Footer>

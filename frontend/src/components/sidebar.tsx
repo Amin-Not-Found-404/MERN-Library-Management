@@ -11,13 +11,17 @@ interface SidebarProps {
 
 const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
   const navigate = useNavigate();
+
   const [searchParams] = useSearchParams();
+
   const [search, setSearch] = useState<string>(
     searchParams.get("search") || "",
   );
+
   const [activeSearch, setActiveSearch] = useState<boolean>(
     searchParams.get("search") ? true : false,
   );
+
   const handleSearch = () => {
     if (!search) return toast.warning("چیزی برا جست و جو وارد نکردی");
     if (!activeSearch) {
@@ -29,6 +33,7 @@ const Sidebar = ({ toggle, onChangeToggle }: SidebarProps) => {
       navigate("/home");
     }
   };
+
   return (
     <>
       <div className={`sidebar shadow ${toggle ? "active" : ""}`}>

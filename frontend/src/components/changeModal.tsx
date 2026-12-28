@@ -14,9 +14,11 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [email, setEmail] = useState<string>("");
+  const [changeLoad, setChangeLoad] = useState<boolean>(true);
 
   const confirm = async () => {
     const data: Signup = { username, password, email };
+    setChangeLoad(false);
     try {
       const response = await authService.update(data);
       toast.success(response.data.response);
@@ -26,8 +28,10 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
     setUsername("");
     setPassword("");
     setEmail("");
+    setChangeLoad(true);
     onClose();
   };
+
   return (
     <>
       <Modal show={show} backdrop="static" keyboard={false} onHide={onClose}>
@@ -72,7 +76,10 @@ const ChangeModal = ({ show, onClose }: ChangeProps) => {
           <button className="btn btn-danger" onClick={onClose}>
             انصراف
           </button>
-          <button className="btn btn-success" onClick={confirm}>
+          <button
+            className={`btn btn-success ${changeLoad ? "" : "disabled"}`}
+            onClick={confirm}
+          >
             تایید
           </button>
         </Modal.Footer>

@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "tsc",
     "dev": "set DEBUG=DB,Err,EX && nodemon --exec tsx src/index.ts",
     "start": "tsx src/index.ts"
   },

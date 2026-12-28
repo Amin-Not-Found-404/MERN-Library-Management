@@ -7,15 +7,17 @@ import CardsSkeleton from "../components/cardsSkeleton";
 const FavoratesPage = () => {
   const [books, setBooks] = useState<Book[]>([]);
   const [load, setLoad] = useState<boolean>(false);
+
   useEffect(() => {
     execute();
-    setLoad(true);
   }, []);
+
   const execute = async () => {
     try {
       const response = await bookService.getFavorates();
       const data = response.data;
       setBooks(data.data);
+      setLoad(true);
     } catch (e: any) {
       console.log(e.response.data.response);
     }
